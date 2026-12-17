@@ -1,0 +1,51 @@
+thm: Fundemental Theorem of Calculus
+
+f: [a, b] -> R
+
+Part 1: if f cont on [a,b] and F(x) = int a to x of f(t) dt, then F is diff on [a,b] and F'(x) = f(x)
+
+// skip for now Part 2: if f is Riemann integrable on [a,b] and F is diff with F' = f, then int a to b of f(x) dx = F(b) - F(a)
+
+Part 1:
+
+Lemma: lim (h->0) sup (x in [x,x+h]) f(x) = lim (h->0) inf (x in [x,x+h]) f(x) = f(x)
+pf:
+let sup f = sup (x in [x,x+h]) f(x) and inf f = inf (x in [x,x+h]) f(x)
+pick e > 0
+since f is cont. there exists a d > 0 s.t. if |x - c| < d then |f(x) - f(c)| < e
+choose h s.t. 0 < h < d
+so for all c in [x, x+h]
+|f(x) - f(c)| < e
+or f(x) - e < f(c) < f(x) + e
+but inf f <= f(c) <= sup f
+so f(x) - e <= inf f <= sup f <= f(x) + e
+since e was arbitrary, lim inf f = lim sup f = f(x)
+
+Proof:
+since f cont, f is riemann integrable (by previous result)
+
+let lim = lim (h -> 0)
+let int (a,b) f(x) be the integral from a to be of f(x) with respect to x
+let U(x,x+h)(f) be the upper reimann sum of f from x to x+h
+let U(x,x+h)(f) be the lower reimann sum of f from x to x+h
+
+(int (a,x+h) f(t) - int (a,x) f(t)) / h
+= (int (x,x+h) f(t) + int (a,x) f(t) - int (a,x) f(t)) / h  (by thm int(a,c) = int(a,b) + int(b,c) a<b<c)
+= (int (x,x+h) f(t)) / h
+
+let q(h) = (int (x,x+h) f(t)) / h
+
+since f riemann integrable,
+q(h) = L(f)/h = U(f)/h
+and inf f <= L(f)/h 
+and U(f)/h <= sup f
+
+F'(x) = lim (int(x,x+h) f(t)) / h = lim (U(x,x+h)(f)) / h = lim (L(x,x+h)(f)) / h
+but U(x,x+h)(f) = inf (p in P) U(f,p) <= U(f,[x,x+h]) = sup f * [x+h - x] 
+and L(x,x+h)(f) = sup (p in P) L(f,p) >= L(f,[x,x+h]) = inf f * [x+h - x]
+
+so lim (1/h) * inf f * h <= F'(x) <= lim (1/h) * sup f * h
+or lim inf f < 
+but lim sup f = lim inf f = f(x) by lemma
+so f(x) <= F'(x) <= f(x)
+or F'(x) = f(x)

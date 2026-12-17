@@ -1,0 +1,40 @@
+Let H ⊂ C0([0, 1]) be the set of functions f : [0, 1] → R so that
+• |f (x)| ≤ 1 for every x ∈ [0, 1].
+• |f (x1) − f (x2)| ≤ |x1 − x2|^(1/2) for all x1, x2 ∈ [0, 1].
+Recall that the distance function on C0 is d(f, g) = supx∈[0,1] |f (x) − g(x)|.
+Prove that for each r > 0, Covr (H) is finite.
+
+Proof:
+let r > 0
+(recall Cov_r(H) = min { N | c1,...,cN in H U(i=1 to N) B_r(ci) in H })
+
+let N > 9/(r^2)
+let M > 18/(r^2)
+
+let x_i = i/N i in {0,...,N}
+let y_j = -1 + 2j/M j in {0,...,M}
+sigma : {0,...,N} -> {0,...,M}
+
+let S_sigma = { f in C^0 | for n in {0,...,N} y_(sigma(n)) <= f(x_n) <= y_(sigma(n)+1)) }
+note there are finitely many S_sigma's
+note H in U(sigma) S_sigma
+
+claim: S_sigma in B_r(f_sigma)
+w.t.s for all f,g in S_sigma d(f,g) < r, or for all x in [0,1] |f(x) - g(x)| < r
+
+pick f_sigma from each S_sigma intersect H non-empty
+
+let f,g in S_sigma intersect H
+for each x, choose, x_n s.t. |x - x_n| < 1/N
+so |f(x) - f(x_n)| < |x - x_n|^1/2 < (1/N)^(1/2) < (r^2/9)^(1/2) = r/3
+so |g(x) - g(x_n)| < |x - x_n|^1/2 < (1/N)^(1/2) < (r^2/9)^(1/2) = r/3
+so |f(x_n) - g(x_n)| < r/3 (since both f(x_n) and g(x_n) in [y_sigma(n), y_sigma(n)+1])
+
+so |f(x) - g(x)|
+<= |f(x) - f(x_n)| + |f(x_n) - g(x_n)| + |g(x_n) - g(x)|
+< r/3 + r/3 + r/3
+= r
+so S_sigma interset H in B_r(f_sigma)
+
+so Cov_r(H) <= count S_sigma = (M+1)^(N+1)
+

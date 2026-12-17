@@ -1,0 +1,21 @@
+thm: Extreme Value Theorem.
+if f:[a,b] -> R cont. then there exists c in [a,b] s.t. f(c) = sup f(x) x in [a,b]
+
+Proof.
+1. w.t.s f is bdd.
+FSOC, suppose not, so for all M in R there exists f(x) > M
+consider f(xn) > n for all n in N
+since [a,b] cpt, by BW, there exists xnk subseq of xn s.t. xnk -> x in [a,b]
+since f cont. f(xnk) -> f(x) in R
+but f(xnk) > nk for all k
+a contradiction so f is bdd.
+
+2. w.t.s there is a c in [a,b] s.t. f(c) = sup f(x) x in [a,b]
+since f is bdd, sup f(x) in R
+pick f(xn) in (sup f(x) - 1/n, sup f(x)]
+since [a,b] cpt, by BW, there exists xnk subseq of xn s.t. xnk -> c in [a,b]
+since f cont f(xnk) -> f(c)
+but lim n->infinty sup f(x) - 1/n = sup f(x)
+so f(xn) -> sup f(x)
+since f(xnk) subseq of f(xn)
+f(c) = sup f(x)

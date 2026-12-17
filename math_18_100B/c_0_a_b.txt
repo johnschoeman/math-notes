@@ -1,0 +1,13 @@
+C^0([a,b])
+
+d(f1,f2) = sup |f1 - f2|
+
+thm: f: C^0([a,b]) -> R, f(g) = sup (x in [a,b]) g, f is continuous
+
+Proof:
+pick g1 in C^0
+pick e > 0
+let d = e
+pick g2 in C^0 s.t. d(g1,g2) = sup | g1 - g2 | < d
+so d(f(g1), f(g2)) = |sup g1 - sup g2| <= sup | g1 - g2 | < d = e
+so f is continuous

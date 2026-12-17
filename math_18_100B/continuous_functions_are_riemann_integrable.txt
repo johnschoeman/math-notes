@@ -1,0 +1,54 @@
+thm: A continuous function on a closed interval is Riemann integrable.
+
+f: [a,b] -> R cont => f Riemann integrable
+
+Proof:
+since f is cont and [a,b] compact, f is bounded (so sup f(x) and inf f(x) are finite)
+f cont -> f unif cont, by Heine-Cantor
+pick e > 0
+since f unif cont, there exists a d > 0 s.t. if |x1 - x2| < d then |f(x1) - f(x2)| < e / (b - a) for all x1, x2 in [a, b]
+pick n s.t. (b - a) / n < d (arch principle)
+make partition P_e of [a,b] of n equal pieces, {a = x1, x2, ..., x_i, ..., xn+1 = b}
+  with [a, b] = I1 u I2 u ... u Ii u ... u In, Ii = [x_i, x_i+1]
+note l(Ii) = x_i+1 - x_i = (b - a) / n
+by def,
+U(f, P_e) = sum from i=1 to n of (sup f(x), x in Ii) * l(Ii)
+L(f, P_e) = sum from i=1 to n of (inf f(x), x in Ii) * l(Ii)
+U(f) = inf U(f, p) over p in P (P is all partitions of [a,b])
+L(f) = sup L(f, p) over p in P (P is all partitions of [a,b])
+
+lemma1 L(f) <= U(f)
+proof:
+consider L(f,P1) and U(f, P2), P1, P2, are paritions of [a,b]
+let P be the refinement of P1, P2
+L(f,P1) <= L(f,P) (a refinement increases the lower reimann sum)
+U(f,P) <= U(f,P2) (a refinement decreases the upper reimann sum)
+and L(f,P) <= U(f,P)
+so L(f,P1) <= L(f,P) <= U(f,P) <= U(f,P2)
+so L(f,P1) <= U(f,P2) for any P1, P2
+fix P1, and take the inf of P2 in P, L(f,P1) <= inf U(f, p) p in P
+take the sup of P1 in P, sup L(f, p) p in P <= inf U(f, p) p in P
+and thus L(f) <= U(f)
+so L(f,P_e) <= L(f) <= U(f) <= U(f,P_e)
+
+lemma2 |sup f(x) (x in Ii) - inf f(x) (x in Ii)| < e / (b-a)
+proof:
+since f is bounded sup f(x) and inf (x) are finite
+by the Extreme Value Theorem, since Ii is closed, Ii attains it's max and min values at some points x1, x2, respectively in Ii (sup = f(x1), inf = f(x2))
+note |x1 - x2| <= l(Ii) = (b-a)/n < d
+so |f(x1) - f(x2)| < e / (b-a), by selection of (b-a)/n < d
+that is, |sup f(x) - inf f(x)| < e / (b-a)
+
+U(f,P_e) - L(f,P_e)
+= sum (i=1 to n) sup f(x)(x in Ii) * l(Ii) - sum (i=1 to n) inf f(x)(x in Ii) * l(Ii)
+= sum (i=1 to n) (sup f(x)(x in Ii) - inf f(x)(x in Ii)) * l(Ii)
+< sum (i=1 to n) (e / (b - a)) (b - a) / n (by lemma2)
+= n (e /(b - a)) (b - a) / n
+= e
+
+U(f,P_e) - L(f,P_e) < e
+and 0 <= U(f) - L(f) by lemma 1
+so 0 <= U(f) - L(f) <= U(f, P_e) - L(f, P_e) < e
+so L(f) = U(f) by the squeeze thm.
+
+and thus f is Riemann integrable

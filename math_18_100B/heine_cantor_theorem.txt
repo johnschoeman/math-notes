@@ -1,0 +1,20 @@
+if f:[a,b] -> R is continuous, then f is uniformly continuous.
+
+Proof Idea:
+1. suppose not for pf by contradiction.
+
+Proof:
+FSOC suppose f is not uniformly continuous
+so there exists ep > 0, for all del > 0, there exists x1,x2 in [a,b] s.t. |x1 - x2| < del and |f(x1) - f(x2)| >= ep
+let del_n = 1/n
+pick x_n, y_n in [a,b] s.t. |x_n - y_n| < d_n and |f(x_n) - f(y_n)| >= ep
+since [a,b] compact, there exists a x_nk subsequence of x_n that converges to some c in [a,b]
+w.t.s y_nk -> c.
+|y_nk - c| = |y_nk - x_nk + x_nk - c|
+           <= |y_nk - x_nk| + |x_nk - c|
+           < 1/nk + |x_nk - c|
+which implies y_nk -> c as nk -> infinity
+since f is continuous, f(x_nk) -> f(c) and f(y_nk) -> f(c)
+which implies f(x_nk) - f(y_nk) -> 0
+but this is a contradition as we assumed |f(x_nk) - f(y_nk)| >= ep
+

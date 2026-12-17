@@ -1,0 +1,19 @@
+uniform limit theorem.
+
+thm: fn : A -> R if fn converges to f uniformly, and fn are continuous, then f is continuous.
+Proof:
+
+pick e > 0
+since fn -> f uniformly, there exists an N(e) in Nat s.t. for all n > N,
+  |fn(x) - f(x)| < e / 3 for all x in A.
+pick n > N
+pick x1 in A
+since fn continuous, there exists a dn(e, x1) > 0 s.t. for all x2 in A if |x1 - x2| < dn then |fn(x1) - fn(x2)| < e / 3
+let x2 in A
+s.t |x1 - x2| < dn
+so |f(x1) - f(x2)|
+  = |f(x1) - fn(x1) + fn(x1) - fn(x2) + fn(x2) - f(x2)|
+  <= |f(x1) - fn(x1)| + |fn(x1) - fn(x2)| + |fn(x2) - f(x2)|
+  < e/3 + e/3 + e/3 = e
+
+thus f is continuous at x1, since x1 was chosen arbitrarily, f is continuous over A.

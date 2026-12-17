@@ -1,0 +1,20 @@
+thm: a union of open sets is open
+
+Proof:
+
+let A be an arbitrary set
+let x in U (a in A) O_a
+so x in some O_a1 in U O_a
+since O_a1 is open, there exists a r > 0 s.t. B_r(x) in O_a1 in U O_a
+so U Oa is open.
+
+thm: an intersection of finitely many open sets is open
+
+Proof:
+
+let x in intersection of {O_1, ..., O_n}
+for all i in {1,...,n} there exists r_i > 0 s.t. B_ri(x) in O_i
+pick r = min {r_1, ..., r_n}
+r > 0, since n finite
+so B_r(x) in B_ri(x) in O_i for all i in {1,...,n}
+so B_r(x) in the intersection of {O_1,...,O_n}

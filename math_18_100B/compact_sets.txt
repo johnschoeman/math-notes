@@ -1,0 +1,17 @@
+X, Y are metric spaces and f:X -> Y continuous.
+
+thm: If K subset of X is compact then f(K) is compact.
+
+Proof:
+w.t.s for all {yn} in f(K), there exists an {ynk} -> y in f(K)
+pick {yn} in f(K)
+pick {xn} s.t. f(xn) = yn and xn in K for each n
+since K cpt, there exists xnk subseq of xn s.t. xnk -> x in K
+f cont. so f(xnk) -> f(x)
+and f(x) in f(K) since x in K
+so there exists a conv subseq of f(xn)
+thus f(K) is cpt
+
+question: if K in Y is cpt, is f-1(K) necessarily compact?
+
+answer: no, consider f(x) = sin(x), K = [-1,1], f-1(K) = R, which is unbounded and not cpt.

@@ -1,0 +1,30 @@
+Theorem. Let d(f,g) = sup_{x∈[a,b]} |f(x) − g(x)|. Then (C⁰([a,b]), d) is complete.
+
+d is finite because |f − g| is continuous on compact [a,b] (Extreme Value Theorem).
+
+Proof. Let (fₙ) be Cauchy in C⁰([a,b]).
+
+1. Pointwise limit.
+- Fix x ∈ [a,b]. Then |fₙ(x) − fₘ(x)| ≤ d(fₙ, fₘ).
+- So (fₙ(x)) is Cauchy in ℝ. It converges, because ℝ is complete.
+- Define f(x) = lim fₙ(x).
+
+2. Uniform convergence.
+- Let ε > 0. Choose N such that d(fₙ, fₘ) < ε for all n, m > N.
+- Fix x and fix n > N. For every m > N, |fₙ(x) − fₘ(x)| < ε.
+- Let m → ∞. Then |fₙ(x) − f(x)| ≤ ε. (The limit gives ≤, not <.)
+- N does not depend on x, so sup_x |fₙ(x) − f(x)| ≤ ε for all n > N.
+
+3. f is continuous. Fix c ∈ [a,b] and ε > 0.
+- By step 2, pick n with |fₙ(x) − f(x)| ≤ ε/3 for all x.
+- By continuity of that single fₙ, pick δ with |x − c| < δ ⇒ |fₙ(x) − fₙ(c)| < ε/3.
+- For |x − c| < δ:
+  |f(x) − f(c)| ≤ |f(x) − fₙ(x)| + |fₙ(x) − fₙ(c)| + |fₙ(c) − f(c)| < ε/3 + ε/3 + ε/3 = ε.
+- So f ∈ C⁰([a,b]).
+
+4. Convergence in d. f ∈ C⁰ and step 2 gives d(fₙ, f) ≤ ε for all n > N. Since ε was arbitrary, fₙ → f in C⁰([a,b]). ∎
+
+Where each piece comes from:
+- Step 1 needs completeness of ℝ. It is the only place the target space matters.
+- Step 2 needs N independent of x. Without that, you only get pointwise convergence, and step 3 fails (xⁿ on [0,1]).
+- Step 3 is the uniform limit theorem. Fix one n, as in the lesson on choosing δ.

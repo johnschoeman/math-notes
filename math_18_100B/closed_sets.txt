@@ -1,0 +1,13 @@
+1. Open balls are open. Show B_r(p) is open. This needs the triangle inequality to choose the radius, which is new compared to your last two proofs.
+
+2. Closed means complement open. Define closed as "contains all its limit points" (or sequential limits). Prove E is closed iff Eᶜ is open. This is the main bridge between the two notions.
+
+3. Closed sets under unions and intersections. Use De Morgan and problem 2 to show that arbitrary intersections and finite unions of closed sets are closed. Find counterexamples for arbitrary unions, such as ∪ₙ [1/n, 1] = (0, 1].
+
+4. Closure. Show that the closure of E is closed, and is the smallest closed set containing E.
+
+5. Open versus closed in a subspace. In ℝ, show [0, 1) is neither open nor closed. Then find a metric space X and a set that is both open and closed without being ∅ or X.
+
+6. Compact sets are closed. Use sequential compactness. This connects to your compact-image proof.
+
+7. Closed subsets of compact sets are compact. Pair it with problem 6.

@@ -1,0 +1,39 @@
+thm: Fermat's Theorem
+if f:R -> R diff and f max at x_0 then f'(x_0) = 0
+
+Proof:
+either f'(x_0) < 0, f'(x_0) = 0, or f'(x_0) > 0
+FSOC, suppose f'(x_0) > 0
+
+let e = f'(x_0) > 0
+since f is diff, there exists a d > 0 s.t.
+  if |h| < d, h =/= 0
+  then |(f(x_0 + h) - f(x_0)) / h - f'(x_0)| < e = f'(x_0)
+or f'(x_0) - f'(x_0) <  (f(x_0 + h) - f(x_0)) / h
+or 0 < (f(x_0 + h) - f(x_0)) / h
+
+pick h s.t. 0 < h < d
+so 0 < (f(x_0 + h) - f(x_0))
+or f(x_0) < f(x_0 + h)
+
+but by assumption f(x_0) is a max, a contradiciton
+so f'(x_0) not > 0
+
+FSOC, suppose f'(x_0) < 0
+let e = -f'(x_0) > 0
+since f is diff, there exists a d > 0 s.t.
+  if |h| < d, h =/= 0
+  then |(f(x_0 + h) - f(x_0)) / h - f'(x_0)| < e = - f'(x_0)
+or (f(x_0 + h) - f(x_0)) / h < f'(x_0) + (-f'(x_0))
+or (f(x_0 + h) - f(x_0)) / h < 0
+
+pick h s.t. -d < h < 0
+so (f(x_0 + h) - f(x_0)) > 0
+or f(x_0) < f(x_0 + h)
+
+but by assumption f(x_0) is a max, a contradiciton
+
+so f'(x_0) not < 0
+
+
+thus f'(x_0) = 0

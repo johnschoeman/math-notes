@@ -1,0 +1,19 @@
+thm: if sum (n=1 to infinty) |a_n| converges, then sum (n=1 to infinity) a_n converges.
+
+Proof:
+pick e > o
+since sum (n=1 to infinty) |a_n| converges, sum (n=1 to infinity) is cauchy.
+so there exists and N s.t. for all N1 > N2 > N,
+  |sum (n=N1 to inf) |a_n| - sum (n=N2 to inf) |a_n|| < e
+  or |sum (n=N2 to N1 - 1) |a_n|| < e
+since |a_n| >= 0 for all n,
+sum (n=N2 to N1 - 1) |a_n| < e
+
+consider |sum (n=N1 to inf) a_n - sum (n=N2 to inf) a_n|
+  = |sum (n=N2 to N1 - 1) a_n|
+  <= sum (n=N2 to N1 - 1) |a_n| (by the triangle ineq)
+  < e
+
+so sum (n=1 to inf) a_n is cauchy,
+and since all cauchy sequences are convergent,
+sum (n=1 to inf) is convergent.
